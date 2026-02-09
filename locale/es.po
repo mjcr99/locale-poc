@@ -1,0 +1,55 @@
+# Spanish translations for PACKAGE package.
+# Copyright (C) 2026 THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# Manuel Jose Cano <macano@redhat.com>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-02-05 10:10+0100\n"
+"PO-Revision-Date: 2026-02-05 10:11+0100\n"
+"Last-Translator: Manuel Jose Cano <macano@redhat.com>\n"
+"Language-Team: Spanish\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=ASCII\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: main.go:20
+msgid "Connected to Red Hat Subscription Management"
+msgstr ""
+
+#: main.go:27
+msgid "Connecting %v to %v"
+msgstr "Conectado %v a %v"
+
+#: main.go:34
+#, c-format
+msgid "Found %d error"
+msgid_plural "Found %d errors"
+msgstr[0] "Encontrado %d error"
+msgstr[1] "Encontrado %d errores"
+
+#: main.go:43
+#, c-format
+msgid "Deleted %d file from %s"
+msgid_plural "Deleted %d files from %s"
+msgstr[0] "Eliminado %d archivo de %s"
+msgstr[1] "Eliminados %d archivos de %s"
+
+#: main.go:54
+msgctxt "menu"
+msgid "File"
+msgstr "archivo"
+
+#: main.go:55
+msgctxt "document"
+msgid "File"
+msgstr "fichero"
+
+#: main.go:60
+msgctxt "status"
+msgid "Connected: %v"
+msgstr "Estado: %v conectado"
