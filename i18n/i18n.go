@@ -2,7 +2,6 @@ package i18n
 
 import (
 	"fmt"
-	"os"
 	"strings"
 
 	"github.com/Xuanwo/go-locale"
@@ -13,49 +12,21 @@ import (
 // path: path to the directory containing locale directories (e.g., 'es/', 'pt/', 'en/')
 // Example: Init("locale")
 func Init(path string) {
-	languages := GetAvailableLocales(path)
+    languages := GetAvailableLocales()
 	gotext.Configure(path, languages, "messages")
 }
 
 // GetAvailableLocales returns a colon-separated string of detected locales 
-// that actually exist within the provided path.
-func GetAvailableLocales(path string) string {
-    detectedTags, _ := locale.DetectAll()
+func GetAvailableLocales() string {
+    tags, _ := locale.DetectAll()
+    var languages []string
+
+    for _, tag := range tags {
+        langStr := tag.String()
+        languages = append(languages, langStr)
+    }
     
-    // 1. Get a set of actually installed languages on disk looking in the arg path
-    installed := make(map[string]bool)
-    if dirs, err := os.ReadDir(path); err == nil {
-        for _, d := range dirs {
-            if d.IsDir() {
-                installed[d.Name()] = true
-            }
-        }
-    }
-
-    // 2. Build the result chain based on detected system preferences
-    var available []string
-    seen := make(map[string]bool)
-
-    // Helper function to sanitize data from Xuanwo/go-locale
-    // and to check if a received locale is available between known locales
-    addIfValid := func(lang string) {
-        lang = strings.ReplaceAll(lang, "-", "_")
-        if installed[lang] && !seen[lang] {
-            available = append(available, lang)
-            seen[lang] = true
-        }
-    }
-
-    for _, tag := range detectedTags {
-        tagStr := tag.String()
-        addIfValid(tagStr) // Try full (pt_BR)
-        
-        if parts := strings.Split(tagStr, "-"); len(parts) > 1 {
-            addIfValid(parts[0]) // Try simplified (pt)
-        }
-    }
-
-    result := strings.Join(available, ":")
+    result := strings.Join(languages, ":")
     fmt.Printf("Detected system locale chain: %s\n", result)
     return result
 }

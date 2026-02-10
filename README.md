@@ -19,11 +19,9 @@ In the `main.go`, there are different printed strings to test various scenarios 
 ### `i18n/i18n.go` file
 The `i18n/i18n.go` implements the wrappers (T, TF, TN, TNF...) to cover different translation requirements , and also the two main functions explained below:
 
-* `GetAvailableLocales(path string)`: it returns a colon-separated string containing the match between system-configured locales and available locales for the testing script.
+* `GetAvailableLocales(path string)`: it returns a colon-separated string containing the system available locales.
 
-* It retrieves the system-configured locales by making use of [Xuanwo/go-locale](https://github.com/Xuanwo/go-locale), which is currently mentioned in the RHC source code ; it seems to be the best option . I have also found this other option: [coffeeneyt/gocale](https://github.com/coffeeneyt/gocale) , but it only checks the [LANG variable](https://github.com/coffeeneyt/gocale/blob/master/language/language.go#L271), while the previous option checks more [options](https://github.com/Xuanwo/go-locale/blob/0f729b1c6e6f8b052e3e8b9dc7b67c359fe00ead/locale_shared.go#L28) and orders them based on [ Unix convention](https://github.com/Xuanwo/go-locale/blob/0f729b1c6e6f8b052e3e8b9dc7b67c359fe00ead/locale_shared.go#L41).
-
-* After retrieving the previous information, the available translations for the testing script are checked by looking for their containing folder ; for this example, `es` and `pt` are available. This means if any of the locales retrieved with [Xuanwo/go-locale](https://github.com/Xuanwo/go-locale) are present in the translations, they will be added to the translation fallback list returned by this function.
+   * It retrieves the system-configured locales by making use of [Xuanwo/go-locale](https://github.com/Xuanwo/go-locale), which is currently mentioned in the RHC source code; it seems to be the best option. I have also found this other option: [coffeeneyt/gocale](https://github.com/coffeeneyt/gocale), but it only checks the [LANG variable](https://github.com/coffeeneyt/gocale/blob/master/language/language.go#L271), while the previous option checks more [options](https://github.com/Xuanwo/go-locale/blob/0f729b1c6e6f8b052e3e8b9dc7b67c359fe00ead/locale_shared.go#L28) and orders them based on [ Unix convention](https://github.com/Xuanwo/go-locale/blob/0f729b1c6e6f8b052e3e8b9dc7b67c359fe00ead/locale_shared.go#L41).
 
 * `Init(path string)`: it internally calls `GetAvailableLocales`, gets the translation fallback list, and configures a gotext object as follows:
 ```golang
